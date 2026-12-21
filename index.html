@@ -13,7 +13,6 @@
     .logo-badge { background: #E6007E; color: #fff; font-weight: 900; padding: 6px 12px; border-radius: 8px; font-size: 18px; }
     .btn { border: none; border-radius: 25px; padding: 9px 18px; font-weight: 700; cursor: pointer; font-size: 13px; transition: 0.2s; }
     .btn-pink { background: #E6007E; color: #fff; }
-    .btn-pink:hover { background: #c4006b; }
     .btn-blue { background: #0E2268; color: #fff; }
     .btn-green { background: #16a34a; color: #fff; text-decoration: none; display: inline-block; text-align: center; }
     .container { max-width: 1100px; margin: auto; padding: 20px; }
@@ -47,7 +46,6 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="nav-wrap">
       <div class="logo" onclick="showClient()">
@@ -63,7 +61,6 @@
       </div>
     </div>
   </header>
-
   <main id="client-view" class="container">
     <div class="banner">
       <img src="affiche.jpg" alt="ROBINA STORE" onerror="this.style.display='none'; document.getElementById('fb-ban').classList.remove('hidden');" />
@@ -72,7 +69,6 @@
         <p style="font-size:14px; opacity:0.9;">Commandez vos articles en Chine, payez par Mobile Money et recevez votre colis groupé au Togo.</p>
       </div>
     </div>
-
     <div class="filters">
       <div class="cat-list">
         <button class="cat-btn active" onclick="setCat('Tous', this)">Tous</button>
@@ -82,11 +78,8 @@
         <button class="cat-btn" onclick="setCat('Beauté', this)">Beauté</button>
         <button class="cat-btn" onclick="setCat('Accessoires', this)">Accessoires</button>
       </div>
-      <div style="width:240px;">
-        <input type="text" id="search-box" oninput="renderShop()" placeholder="Rechercher un article..." style="margin:0; border-radius:20px;" />
-      </div>
+      <div style="width:240px;"><input type="text" id="search-box" oninput="renderShop()" placeholder="Rechercher un article..." style="margin:0; border-radius:20px;" /></div>
     </div>
-
     <div id="status-msg" style="text-align:center; padding:30px; color:#6b7280;">Chargement du catalogue...</div>
     <div id="shop-grid" class="grid"></div>
   </main>
@@ -95,81 +88,52 @@
       <h2 style="color:#0E2268;">Espace Administrateur — ROBINA</h2>
       <button class="btn" style="background:#e5e7eb;" onclick="showClient()">← Retour Boutique</button>
     </div>
-
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
       <button class="btn btn-blue" id="t-pub" onclick="setTab('pub')">1. Publier un article</button>
       <button class="btn" style="background:#fff; border:1px solid #ccc;" id="t-ach" onclick="setTab('ach')">2. Tableau par Article (Achats)</button>
       <button class="btn" style="background:#fff; border:1px solid #ccc;" id="t-car" onclick="setTab('car')">3. Cartons par Client</button>
     </div>
-
     <div id="tab-pub" class="admin-grid">
       <div class="box">
         <h3 style="color:#0E2268; margin-bottom:12px;">Nouvel article</h3>
         <form onsubmit="addArticle(event)" style="display:flex; flex-direction:column; gap:10px;">
           <div><label style="font-size:12px; font-weight:700;">Nom *</label><input type="text" id="a-nom" required /></div>
           <div><label style="font-size:12px; font-weight:700;">Catégorie *</label>
-            <select id="a-cat">
-              <option>Électronique</option><option>Mode & Vêtements</option><option>Maison</option><option>Beauté</option><option>Accessoires</option>
-            </select>
+            <select id="a-cat"><option>Électronique</option><option>Mode & Vêtements</option><option>Maison</option><option>Beauté</option><option>Accessoires</option></select>
           </div>
           <div><label style="font-size:12px; font-weight:700;">Prix (FCFA) *</label><input type="number" id="a-prix" required /></div>
           <div><label style="font-size:12px; font-weight:700;">Photo *</label><input type="file" id="a-img" accept="image/*" required /></div>
           <button type="submit" id="btn-pub" class="btn btn-pink" style="border-radius:8px; padding:12px;">Publier maintenant</button>
         </form>
       </div>
-      <div class="box">
-        <h3 style="color:#0E2268; margin-bottom:12px;">Articles en ligne (<span id="count-art">0</span>)</h3>
-        <div id="admin-art-list"></div>
-      </div>
+      <div class="box"><h3 style="color:#0E2268; margin-bottom:12px;">Articles en ligne (<span id="count-art">0</span>)</h3><div id="admin-art-list"></div></div>
     </div>
-
     <div id="tab-ach" class="box hidden" style="overflow-x:auto;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
-        <h3 style="color:#0E2268;">Récapitulatif par Article (Achats Chine)</h3>
-        <button class="btn btn-blue" onclick="loadData()">Actualiser</button>
-      </div>
-      <table>
-        <thead><tr><th>Catégorie</th><th>Article</th><th>Commandés</th><th style="color:#16a34a;">PAYÉS (À acheter)</th><th style="color:#ea580c;">En attente</th></tr></thead>
-        <tbody id="table-achats"></tbody>
-      </table>
+      <div style="display:flex; justify-content:space-between; margin-bottom:12px;"><h3 style="color:#0E2268;">Récapitulatif par Article</h3><button class="btn btn-blue" onclick="loadData()">Actualiser</button></div>
+      <table><thead><tr><th>Catégorie</th><th>Article</th><th>Commandés</th><th style="color:#16a34a;">PAYÉS (À acheter)</th><th style="color:#ea580c;">En attente</th></tr></thead><tbody id="table-achats"></tbody></table>
     </div>
-
     <div id="tab-car" class="box hidden">
       <h3 style="color:#0E2268; margin-bottom:10px;">Préparation des Cartons par Client</h3>
       <input type="text" id="search-client" oninput="renderClients()" placeholder="Taper le nom d'un client..." style="max-width:350px; margin-bottom:16px;" />
       <div id="clients-list"></div>
     </div>
   </section>
-
   <div id="cart-modal" class="modal hidden">
     <div class="modal-panel">
       <div>
-        <div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:15px;">
-          <h3 style="color:#0E2268;">Mon Panier</h3>
-          <button onclick="closeCart()" style="background:none; border:none; font-size:22px; cursor:pointer;">&times;</button>
-        </div>
+        <div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:10px; margin-bottom:15px;"><h3 style="color:#0E2268;">Mon Panier</h3><button onclick="closeCart()" style="background:none; border:none; font-size:22px; cursor:pointer;">&times;</button></div>
         <div id="cart-items" style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;"></div>
       </div>
-
       <div id="checkout-box" class="hidden" style="border-top:1px solid #eee; padding-top:15px;">
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:17px; margin-bottom:12px;">
-          <span>Total :</span><span id="cart-total" style="color:#E6007E;">0 FCFA</span>
-        </div>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:17px; margin-bottom:12px;"><span>Total :</span><span id="cart-total" style="color:#E6007E;">0 FCFA</span></div>
         <form onsubmit="sendOrder(event)" style="display:flex; flex-direction:column; gap:10px;">
           <div><label style="font-size:12px; font-weight:700;">Nom complet *</label><input type="text" id="c-nom" required /></div>
           <div><label style="font-size:12px; font-weight:700;">WhatsApp *</label><input type="tel" id="c-wa" required placeholder="90 00 00 00" /></div>
           <div><label style="font-size:12px; font-weight:700;">Quartier / Ville *</label><input type="text" id="c-adr" required placeholder="Lomé, Adidogomé" /></div>
-          <div><label style="font-size:12px; font-weight:700;">Moyen de paiement *</label>
-            <select id="c-pay">
-              <option>Mixx by Yas / TMoney</option>
-              <option>Flooz (Moov)</option>
-              <option>Espèces</option>
-            </select>
-          </div>
+          <div><label style="font-size:12px; font-weight:700;">Moyen de paiement *</label><select id="c-pay"><option>Mixx by Yas / TMoney</option><option>Flooz (Moov)</option><option>Espèces</option></select></div>
           <button type="submit" id="btn-ord" class="btn btn-pink" style="border-radius:8px; padding:12px;">Valider ma commande</button>
         </form>
       </div>
-
       <div id="ok-box" class="hidden" style="text-align:center; padding:20px 0;">
         <h4 style="color:#16a34a; font-size:18px; margin-bottom:8px;">Commande enregistrée !</h4>
         <p style="font-size:13px; color:#4b5563; margin-bottom:10px;">Envoyez le dépôt Mobile Money sur :</p>
@@ -178,195 +142,101 @@
       </div>
     </div>
   </div>
-
   <footer>
     <p>© 2026 ROBINA STORE ONLINE — Chine - Togo</p>
     <button onclick="openAdmin()" style="background:none; border:none; color:#9ca3af; text-decoration:underline; cursor:pointer; margin-top:8px;">Espace Admin</button>
   </footer>
   <script>
-    const API = "https://google.com";
+   const API = "https://google.com";
     const PIN = "1234";
     const WA_NUM = "22891971178";
-
     let articles = [], commandes = [], cart = [], curCat = "Tous";
     window.onload = loadData;
-
     async function loadData() {
       try {
-        const r = await fetch(API);
-        const d = await r.json();
-        articles = d.articles || [];
-        commandes = d.commandes || [];
-        document.getElementById("status-msg").classList.add("hidden");
+        const r = await fetch(API); const d = await r.json();
+        articles = d.articles || []; commandes = d.commandes || [];
+     document.getElementById("wa-btn").href = "https://wa.me" + WA_NUM + "?text=Commande%20ROBINA%20STORE:%0ANom:%20" + encodeURIComponent(client) + "%0AArticles:%0A" + txt + "%0ATotal:%20" + total + "%20FCFA";
         renderShop(); renderAdminArt(); renderAchats(); renderClients();
-      } catch (e) {
-        document.getElementById("status-msg").innerText = "Erreur de connexion Google Sheets.";
-      }
+      } catch (e) { document.getElementById("status-msg").innerText = "Erreur de connexion Google Sheets."; }
     }
-
-    function setCat(c, el) {
-      curCat = c;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      el.classList.add("active");
-      renderShop();
-    }
-
+    function setCat(c, el) { curCat = c; document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active")); el.classList.add("active"); renderShop(); }
     function renderShop() {
       const q = document.getElementById("search-box").value.toLowerCase();
       const list = articles.filter(a => (curCat === "Tous" || a.categorie === curCat) && a.nom.toLowerCase().includes(q));
       const g = document.getElementById("shop-grid");
       if (!list.length) { g.innerHTML = "<p style='color:#6b7280;'>Aucun article disponible.</p>"; return; }
-      g.innerHTML = list.map(a =>
-        "<div class='card'><div><img src='" + a.image + "' />" +
-        "<div class='card-body'><span class='tag'>" + a.categorie + "</span><h4 style='margin-top:8px;'>" + a.nom + "</h4></div></div>" +
-        "<div class='card-foot'><span class='price'>" + Number(a.prix).toLocaleString() + " FCFA</span>" +
-        "<button class='btn btn-blue' onclick=\"addCart('" + a.id + "')\">+ Commander</button></div></div>"
-      ).join("");
+      g.innerHTML = list.map(a => "<div class='card'><div><img src='" + a.image + "' /><div class='card-body'><span class='tag'>" + a.categorie + "</span><h4 style='margin-top:8px;'>" + a.nom + "</h4></div></div><div class='card-foot'><span class='price'>" + Number(a.prix).toLocaleString() + " FCFA</span><button class='btn btn-blue' onclick=\"addCart('" + a.id + "')\">+ Commander</button></div></div>").join("");
     }
-
     function addCart(id) {
-      const a = articles.find(x => x.id.toString() === id.toString());
-      if (!a) return;
+      const a = articles.find(x => x.id.toString() === id.toString()); if (!a) return;
       const ex = cart.find(x => x.product_id.toString() === id.toString());
       if (ex) ex.quantite++; else cart.push({ product_id: a.id, nom: a.nom, categorie: a.categorie, prix: Number(a.prix), quantite: 1 });
       updateCart(); openCart();
     }
-
     function chgQty(i, d) { cart[i].quantite += d; if (cart[i].quantite <= 0) cart.splice(i, 1); updateCart(); }
-
     function updateCart() {
       document.getElementById("cart-count").innerText = cart.reduce((s, x) => s + x.quantite, 0);
       document.getElementById("ok-box").classList.add("hidden");
-      const box = document.getElementById("cart-items");
-      const chk = document.getElementById("checkout-box");
+      const box = document.getElementById("cart-items"), chk = document.getElementById("checkout-box");
       if (!cart.length) { box.innerHTML = "<p style='color:#6b7280;'>Panier vide.</p>"; chk.classList.add("hidden"); return; }
-      chk.classList.remove("hidden");
-      let tot = 0;
-      box.innerHTML = cart.map((x, i) => {
-        tot += x.prix * x.quantite;
-        return "<div style='display:flex; justify-content:space-between; background:#f9fafb; padding:10px; border-radius:8px;'>" +
-          "<div><strong>" + x.nom + "</strong><br><small>" + x.prix.toLocaleString() + " FCFA x " + x.quantite + "</small></div>" +
-          "<div style='display:flex; gap:6px; align-items:center;'><button onclick='chgQty(" + i + ",-1)'>-</button><strong>" + x.quantite + "</strong><button onclick='chgQty(" + i + ",1)'>+</button></div></div>";
-      }).join("");
+      chk.classList.remove("hidden"); let tot = 0;
+      box.innerHTML = cart.map((x, i) => { tot += x.prix * x.quantite; return "<div style='display:flex; justify-content:space-between; background:#f9fafb; padding:10px; border-radius:8px;'><div><strong>" + x.nom + "</strong><br><small>" + x.prix.toLocaleString() + " FCFA x " + x.quantite + "</small></div><div style='display:flex; gap:6px; align-items:center;'><button onclick='chgQty(" + i + ",-1)'>-</button><strong>" + x.quantite + "</strong><button onclick='chgQty(" + i + ",1)'>+</button></div></div>"; }).join("");
       document.getElementById("cart-total").innerText = tot.toLocaleString() + " FCFA";
     }
-
     function openCart() { document.getElementById("cart-modal").classList.remove("hidden"); }
     function closeCart() { document.getElementById("cart-modal").classList.add("hidden"); }
-
     async function sendOrder(e) {
-      e.preventDefault();
-      const b = document.getElementById("btn-ord"); b.disabled = true; b.innerText = "Envoi...";
-      const client = document.getElementById("c-nom").value;
-      const whatsapp = document.getElementById("c-wa").value;
-      const adresse = document.getElementById("c-adr").value;
-      const paiement = document.getElementById("c-pay").value;
+      e.preventDefault(); const b = document.getElementById("btn-ord"); b.disabled = true; b.innerText = "Envoi...";
+      const client = document.getElementById("c-nom").value, whatsapp = document.getElementById("c-wa").value, adresse = document.getElementById("c-adr").value, paiement = document.getElementById("c-pay").value;
       const total = cart.reduce((s, x) => s + x.prix * x.quantite, 0);
-
       await fetch(API, { method: "POST", body: JSON.stringify({ action: "addOrder", client, whatsapp, adresse, paiement, total, details: cart }) });
       const txt = cart.map(x => "- " + x.nom + " (x" + x.quantite + ")").join("%0A");
       document.getElementById("wa-btn").href = "https://wa.me" + WA_NUM + "?text=Commande%20ROBINA%20STORE:%0ANom:%20" + encodeURIComponent(client) + "%0AArticles:%0A" + txt + "%0ATotal:%20" + total + "%20FCFA";
-      cart = []; updateCart();
-      document.getElementById("checkout-box").classList.add("hidden");
-      document.getElementById("ok-box").classList.remove("hidden");
-      b.disabled = false; b.innerText = "Valider ma commande";
-      loadData();
+      cart = []; updateCart(); document.getElementById("checkout-box").classList.add("hidden"); document.getElementById("ok-box").classList.remove("hidden");
+      b.disabled = false; b.innerText = "Valider ma commande"; loadData();
     }
-
-    function openAdmin() {
-      if (prompt("Code PIN Admin :") === PIN) {
-        document.getElementById("client-view").classList.add("hidden");
-        document.getElementById("admin-view").classList.remove("hidden");
-        loadData();
-      }
-    }
+    function openAdmin() { if (prompt("Code PIN Admin :") === PIN) { document.getElementById("client-view").classList.add("hidden"); document.getElementById("admin-view").classList.remove("hidden"); loadData(); } }
     function showClient() { document.getElementById("admin-view").classList.add("hidden"); document.getElementById("client-view").classList.remove("hidden"); }
-
     function setTab(t) {
-      ["pub", "ach", "car"].forEach(x => {
-        document.getElementById("tab-" + x).classList.add("hidden");
-        const btn = document.getElementById("t-" + x);
-        btn.style.background = "#fff"; btn.style.color = "#000";
-      });
-      document.getElementById("tab-" + t).classList.remove("hidden");
-      const active = document.getElementById("t-" + t);
-      active.style.background = "#0E2268"; active.style.color = "#fff";
+      ["pub", "ach", "car"].forEach(x => { document.getElementById("tab-" + x).classList.add("hidden"); const btn = document.getElementById("t-" + x); btn.style.background = "#fff"; btn.style.color = "#000"; });
+      document.getElementById("tab-" + t).classList.remove("hidden"); const active = document.getElementById("t-" + t); active.style.background = "#0E2268"; active.style.color = "#fff";
     }
-
     function shrinkImg(file) {
       return new Promise(res => {
-        const rd = new FileReader();
-        rd.onload = e => {
-          const im = new Image();
-          im.onload = () => {
-            const c = document.createElement("canvas");
-            const w = 150;
-            c.width = w; c.height = im.height * (w / im.width);
-            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-            res(c.toDataURL("image/jpeg", 0.45));
-          };
-          im.src = e.target.result;
-        };
-        rd.readAsDataURL(file);
+        const rd = new FileReader(); rd.onload = e => {
+          const im = new Image(); im.onload = () => {
+            const c = document.createElement("canvas"), w = 150; c.width = w; c.height = im.height * (w / im.width);
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", 0.45));
+          }; im.src = e.target.result;
+        }; rd.readAsDataURL(file);
       });
     }
-
     async function addArticle(e) {
-      e.preventDefault();
-      const b = document.getElementById("btn-pub"); b.disabled = true; b.innerText = "Envoi rapide...";
-      const nom = document.getElementById("a-nom").value;
-      const categorie = document.getElementById("a-cat").value;
-      const prix = Number(document.getElementById("a-prix").value);
+      e.preventDefault(); const b = document.getElementById("btn-pub"); b.disabled = true; b.innerText = "Envoi rapide...";
+      const nom = document.getElementById("a-nom").value, categorie = document.getElementById("a-cat").value, prix = Number(document.getElementById("a-prix").value);
       const image = await shrinkImg(document.getElementById("a-img").files[0]);
       await fetch(API, { method: "POST", body: JSON.stringify({ action: "addArticle", nom, categorie, prix, image }) });
-      e.target.reset(); b.disabled = false; b.innerText = "Publier maintenant";
-      loadData();
+      e.target.reset(); b.disabled = false; b.innerText = "Publier maintenant"; loadData();
     }
-
-    async function delArt(id) {
-      if (!confirm("Supprimer ?")) return;
-      await fetch(API, { method: "POST", body: JSON.stringify({ action: "deleteArticle", id }) });
-      loadData();
-    }
-
+    async function delArt(id) { if (!confirm("Supprimer ?")) return; await fetch(API, { method: "POST", body: JSON.stringify({ action: "deleteArticle", id }) }); loadData(); }
     function renderAdminArt() {
       document.getElementById("count-art").innerText = articles.length;
-      document.getElementById("admin-art-list").innerHTML = articles.map(a =>
-        "<div style='display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee;'>" +
-        "<div style='display:flex; gap:10px; align-items:center;'><img src='" + a.image + "' style='width:44px; height:44px; object-fit:cover; border-radius:6px;' />" +
-        "<div><strong>" + a.nom + "</strong><br><small>" + a.categorie + " • " + Number(a.prix).toLocaleString() + " FCFA</small></div></div>" +
-        "<button onclick=\"delArt('" + a.id + "')\" style='color:red; border:none; background:none; cursor:pointer; font-weight:700;'>Supprimer</button></div>"
-      ).join("") || "<p>Aucun article.</p>";
+      document.getElementById("admin-art-list").innerHTML = articles.map(a => "<div style='display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee;'><div style='display:flex; gap:10px; align-items:center;'><img src='" + a.image + "' style='width:44px; height:44px; object-fit:cover; border-radius:6px;' /><div><strong>" + a.nom + "</strong><br><small>" + a.categorie + " • " + Number(a.prix).toLocaleString() + " FCFA</small></div></div><button onclick=\"delArt('" + a.id + "')\" style='color:red; border:none; background:none; cursor:pointer; font-weight:700;'>Supprimer</button></div>").join("") || "<p>Aucun article.</p>";
     }
-
     function renderAchats() {
-      const st = {};
-      commandes.forEach(c => {
-        const paid = c.statut === "Payé";
-        (c.details || []).forEach(i => {
-          const k = i.nom + "|" + i.categorie;
-          if (!st[k]) st[k] = { nom: i.nom, cat: i.categorie, tot: 0, pay: 0, att: 0 };
-          st[k].tot += i.quantite;
-          if (paid) st[k].pay += i.quantite; else st[k].att += i.quantite;
-        });
-      });
-      document.getElementById("table-achats").innerHTML = Object.values(st).map(r =>
-        "<tr><td>" + r.cat + "</td><td><strong>" + r.nom + "</strong></td><td>" + r.tot + "</td><td style='color:#16a34a; font-weight:700;'>" + r.pay + "</td><td style='color:#ea580c;'>" + r.att + "</td></tr>"
-      ).join("") || "<tr><td colspan='5'>Aucune commande.</td></tr>";
+      const st = {}; commandes.forEach(c => { const paid = c.statut === "Payé"; (c.details || []).forEach(i => { const k = i.nom + "|" + i.categorie; if (!st[k]) st[k] = { nom: i.nom, cat: i.categorie, tot: 0, pay: 0, att: 0 }; st[k].tot += i.quantite; if (paid) st[k].pay += i.quantite; else st[k].att += i.quantite; }); });
+      document.getElementById("table-achats").innerHTML = Object.values(st).map(r => "<tr><td>" + r.cat + "</td><td><strong>" + r.nom + "</strong></td><td>" + r.tot + "</td><td style='color:#16a34a; font-weight:700;'>" + r.pay + "</td><td style='color:#ea580c;'>" + r.att + "</td></tr>").join("") || "<tr><td colspan='5'>Aucune commande.</td></tr>";
     }
-
-    async function valPay(id) {
-      if (!confirm("Confirmer le paiement ?")) return;
-      await fetch(API, { method: "POST", body: JSON.stringify({ action: "validatePayment", id }) });
-      loadData();
-    }
-
+    async function valPay(id) { if (!confirm("Confirmer le paiement ?")) return; await fetch(API, { method: "POST", body: JSON.stringify({ action: "validatePayment", id }) }); loadData(); }
     function renderClients() {
       const q = document.getElementById("search-client").value.toLowerCase();
       const list = commandes.filter(c => c.client.toLowerCase().includes(q)).slice().reverse();
       document.getElementById("clients-list").innerHTML = list.map(c => {
-        const paid = c.statut === "Payé";
-        const items = (c.details || []).map(i => "<li>" + i.quantite + "x " + i.nom + " (" + i.categorie + ")</li>").join("");
-        return "<div class='client-card " + (paid ? "paid" : "") + "'>" +
-          "<div style='display:flex; justify-content:space-between;'><strong>" + c.client + " (" + c.whatsapp + ")</strong><span>" + (paid ? "✅ PAYÉ (Carton)" : "⏳ En attente") + "</span></div>" +
-          "<small>" + c.adresse + " • " + c.paiement + "</small><ul style='margin:8px 0 8px 18px; font-size:13px;'>" + items + "</ul>" +
+        const paid = c.statut === "Payé", items = (c.details || []).map(i => "<li>" + i.quantite + "x " + i.nom + " (" + i.categorie + ")</li>").join("");
+        return "<div class='client-card " + (paid ? "paid" : "") + "'><div style='display:flex; justify-content:space-between;'><strong>" + c.client + " (" + c.whatsapp + ")</strong><span>" + (paid ? "✅ PAYÉ (Carton)" : "⏳ En attente") + "</span></div><small>" + c.adresse + " • " + c.paiement + "</small><ul style='margin:8px 0 8px 18px; font-size:13px;'>" + items + "</ul><div style='display:flex; justify-content:space-between; align-items:center;'><strong>Total: " + Number(c.total).toLocaleString() + " FCFA</strong>" + (!paid ? "<button class='btn btn-green' style='padding:6px 12px; border-radius:6px;' onclick=\"valPay('" + c.id + "')\">Valider paiement</button>" : "") + "</div></div>";
+      }).join("") || "<p>Aucune commande.</p>";
+    }
+  </script>
+</body>
+</html>
