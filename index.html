@@ -147,7 +147,7 @@
     <button onclick="openAdmin()" style="background:none; border:none; color:#9ca3af; text-decoration:underline; cursor:pointer; margin-top:8px;">Espace Admin</button>
   </footer>
   <script>
-   const API = "https://google.com";
+    const API = ["https://google.com", "AKfycbyMU3p1UVm60CFLJ2qkj0UgemAFeiuEIPO34gLzOQK_TSEv-ckPmeqZC6hKpKyYEHNGyg", "/exec"].join("");
     const PIN = "1234";
     const WA_NUM = "22891971178";
     let articles = [], commandes = [], cart = [], curCat = "Tous";
@@ -156,7 +156,7 @@
       try {
         const r = await fetch(API); const d = await r.json();
         articles = d.articles || []; commandes = d.commandes || [];
-     document.getElementById("wa-btn").href = "https://wa.me" + WA_NUM + "?text=Commande%20ROBINA%20STORE:%0ANom:%20" + encodeURIComponent(client) + "%0AArticles:%0A" + txt + "%0ATotal:%20" + total + "%20FCFA";
+        document.getElementById("status-msg").classList.add("hidden");
         renderShop(); renderAdminArt(); renderAchats(); renderClients();
       } catch (e) { document.getElementById("status-msg").innerText = "Erreur de connexion Google Sheets."; }
     }
@@ -190,11 +190,11 @@
       e.preventDefault(); const b = document.getElementById("btn-ord"); b.disabled = true; b.innerText = "Envoi...";
       const client = document.getElementById("c-nom").value, whatsapp = document.getElementById("c-wa").value, adresse = document.getElementById("c-adr").value, paiement = document.getElementById("c-pay").value;
       const total = cart.reduce((s, x) => s + x.prix * x.quantite, 0);
-      await fetch(API, { method: "POST", body: JSON.stringify({ action: "addOrder", client, whatsapp, adresse, paiement, total, details: cart }) });
+      await fetch(API, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "addOrder", client, whatsapp, adresse, paiement, total, details: cart }) });
       const txt = cart.map(x => "- " + x.nom + " (x" + x.quantite + ")").join("%0A");
-      document.getElementById("wa-btn").href = "https://wa.me" + WA_NUM + "?text=Commande%20ROBINA%20STORE:%0ANom:%20" + encodeURIComponent(client) + "%0AArticles:%0A" + txt + "%0ATotal:%20" + total + "%20FCFA";
+      document.getElementById("wa-btn").href = ["https://wa.me", WA_NUM, "?text=Commande%20ROBINA%20STORE:%0ANom:%20", encodeURIComponent(client), "%0AArticles:%0A", txt, "%0ATotal:%20", total, "%20FCFA"].join("");
       cart = []; updateCart(); document.getElementById("checkout-box").classList.add("hidden"); document.getElementById("ok-box").classList.remove("hidden");
-      b.disabled = false; b.innerText = "Valider ma commande"; loadData();
+      b.disabled = false; b.innerText = "Valider ma commande"; setTimeout(loadData, 1500);
     }
     function openAdmin() { if (prompt("Code PIN Admin :") === PIN) { document.getElementById("client-view").classList.add("hidden"); document.getElementById("admin-view").classList.remove("hidden"); loadData(); } }
     function showClient() { document.getElementById("admin-view").classList.add("hidden"); document.getElementById("client-view").classList.remove("hidden"); }
@@ -213,13 +213,13 @@
       });
     }
     async function addArticle(e) {
-      e.preventDefault(); const b = document.getElementById("btn-pub"); b.disabled = true; b.innerText = "Envoi rapide...";
+      e.preventDefault(); const b = document.getElementById("btn-pub"); b.disabled = true; b.innerText = "Envoi...";
       const nom = document.getElementById("a-nom").value, categorie = document.getElementById("a-cat").value, prix = Number(document.getElementById("a-prix").value);
       const image = await shrinkImg(document.getElementById("a-img").files[0]);
-      await fetch(API, { method: "POST", body: JSON.stringify({ action: "addArticle", nom, categorie, prix, image }) });
-      e.target.reset(); b.disabled = false; b.innerText = "Publier maintenant"; loadData();
+      await fetch(API, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "addArticle", nom, categorie, prix, image }) });
+      e.target.reset(); b.disabled = false; b.innerText = "Publier maintenant"; setTimeout(loadData, 1500);
     }
-    async function delArt(id) { if (!confirm("Supprimer ?")) return; await fetch(API, { method: "POST", body: JSON.stringify({ action: "deleteArticle", id }) }); loadData(); }
+    async function delArt(id) { if (!confirm("Supprimer ?")) return; await fetch(API, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "deleteArticle", id }) }); setTimeout(loadData, 1500); }
     function renderAdminArt() {
       document.getElementById("count-art").innerText = articles.length;
       document.getElementById("admin-art-list").innerHTML = articles.map(a => "<div style='display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee;'><div style='display:flex; gap:10px; align-items:center;'><img src='" + a.image + "' style='width:44px; height:44px; object-fit:cover; border-radius:6px;' /><div><strong>" + a.nom + "</strong><br><small>" + a.categorie + " • " + Number(a.prix).toLocaleString() + " FCFA</small></div></div><button onclick=\"delArt('" + a.id + "')\" style='color:red; border:none; background:none; cursor:pointer; font-weight:700;'>Supprimer</button></div>").join("") || "<p>Aucun article.</p>";
@@ -228,7 +228,7 @@
       const st = {}; commandes.forEach(c => { const paid = c.statut === "Payé"; (c.details || []).forEach(i => { const k = i.nom + "|" + i.categorie; if (!st[k]) st[k] = { nom: i.nom, cat: i.categorie, tot: 0, pay: 0, att: 0 }; st[k].tot += i.quantite; if (paid) st[k].pay += i.quantite; else st[k].att += i.quantite; }); });
       document.getElementById("table-achats").innerHTML = Object.values(st).map(r => "<tr><td>" + r.cat + "</td><td><strong>" + r.nom + "</strong></td><td>" + r.tot + "</td><td style='color:#16a34a; font-weight:700;'>" + r.pay + "</td><td style='color:#ea580c;'>" + r.att + "</td></tr>").join("") || "<tr><td colspan='5'>Aucune commande.</td></tr>";
     }
-    async function valPay(id) { if (!confirm("Confirmer le paiement ?")) return; await fetch(API, { method: "POST", body: JSON.stringify({ action: "validatePayment", id }) }); loadData(); }
+    async function valPay(id) { if (!confirm("Confirmer le paiement ?")) return; await fetch(API, { method: "POST", mode: "no-cors", body: JSON.stringify({ action: "validatePayment", id }) }); setTimeout(loadData, 1500); }
     function renderClients() {
       const q = document.getElementById("search-client").value.toLowerCase();
       const list = commandes.filter(c => c.client.toLowerCase().includes(q)).slice().reverse();
