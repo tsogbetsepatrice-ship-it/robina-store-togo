@@ -147,7 +147,7 @@
     <button onclick="openAdmin()" style="background:none; border:none; color:#9ca3af; text-decoration:underline; cursor:pointer; margin-top:8px;">Espace Admin</button>
   </footer>
   <script>
-    const API = ["https://google.com", "AKfycbyMU3p1UVm60CFLJ2qkj0UgemAFeiuEIPO34gLzOQK_TSEv-ckPmeqZC6hKpKyYEHNGyg", "/exec"].join("");
+   const API = ["https://", "script", "about:sanitized", "macros/s/", "AKfycbyMU3p1UVm60CFLJ2qkj0UgemAFeiuEIPO34gLzOQK_TSEv-ckPmeqZC6hKpKyYEHNGyg", "/exec"].join("");
     const PIN = "1234";
     const WA_NUM = "22891971178";
     let articles = [], commandes = [], cart = [], curCat = "Tous";
@@ -156,7 +156,7 @@
       try {
         const r = await fetch(API); const d = await r.json();
         articles = d.articles || []; commandes = d.commandes || [];
-        document.getElementById("status-msg").classList.add("hidden");
+       document.getElementById("wa-btn").href = ["https://", "wa.me/", WA_NUM, "?text=Commande%20ROBINA%20STORE:%0ANom:%20", encodeURIComponent(client), "%0AArticles:%0A", txt, "%0ATotal:%20", total, "%20FCFA"].join("");
         renderShop(); renderAdminArt(); renderAchats(); renderClients();
       } catch (e) { document.getElementById("status-msg").innerText = "Erreur de connexion Google Sheets."; }
     }
